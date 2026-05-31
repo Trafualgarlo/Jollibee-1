@@ -1,0 +1,323 @@
+{
+  "storeName": "Jollibee - Flagship Store",
+  "storeHours": "7:00 AM - 10:00 PM Daily",
+  "hotline": "8-7000",
+  "categories": [
+    "Chickenjoy",
+    "Burgers",
+    "Pasta",
+    "Desserts",
+    "Drinks",
+    "Rice Meals"
+  ],
+  "featuredProducts": [101, 102, 103, 106],
+  "products": [
+    {
+      "id": 101,
+      "name": "1-pc Chickenjoy with Rice",
+      "price": 99,
+      "category": "Chickenjoy",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcbb59FTI7JcrlsbW0qXcAc4zjNPGBiFvR4w&s",
+      "description": "Our famous crispy and juicy fried chicken served with steamed rice. The perfect comfort meal that everyone loves!",
+      "ingredients": [
+        "Fresh Chicken (drumstick/thigh)",
+        "Secret Jollibee Seasoning",
+        "Crispy Flour Coating",
+        "Pure Vegetable Oil",
+        "Steamed Jasmine Rice"
+      ],
+      "nutrition": {
+        "calories": "420 kcal",
+        "protein": "28g",
+        "carbs": "35g",
+        "fat": "18g"
+      },
+      "stock": "Available"
+    },
+    {
+      "id": 102,
+      "name": "Yumburger",
+      "price": 55,
+      "category": "Burgers",
+      "image": "https://www.jollibeefoods.com/_next/image?url=https%3A%2F%2Folo-images-live.imgix.net%2F2e%2F2ecef47337374590a8361cd10ee36309.jpg%3Fauto%3Dformat%252Ccompress%26q%3D60%26cs%3Dtinysrgb%26w%3D1200%26h%3D800%26fit%3Dfill%26fm%3Dpng32%26bg%3Dtransparent%26s%3D36e393168ef1930a3d79bcb918319fa6&w=1920&q=75",
+      "description": "The classic langhap-sarap burger with our special dressing that keeps you coming back for more.",
+      "ingredients": [
+        "100% Pure Beef Patty",
+        "Soft Toasted Bun",
+        "Special Yumburger Dressing",
+        "Fresh Lettuce",
+        "Mayonnaise"
+      ],
+      "nutrition": {
+        "calories": "280 kcal",
+        "protein": "15g",
+        "carbs": "30g",
+        "fat": "12g"
+      },
+      "stock": "Available"
+    },
+    {
+      "id": 103,
+      "name": "Jolly Spaghetti",
+      "price": 65,
+      "category": "Pasta",
+      "image": "https://www.jollibeefoods.com/_next/image?url=https%3A%2F%2Folo-images-live.imgix.net%2F9e%2F9ee8c21bf52946818e476e4505b0c768.jpg%3Fauto%3Dformat%252Ccompress%26q%3D60%26cs%3Dtinysrgb%26w%3D1200%26h%3D800%26fit%3Dfill%26fm%3Dpng32%26bg%3Dtransparent%26s%3D25f5f98befceebae4e593313f3b1ae1c&w=1920&q=75",
+      "description": "Sweet-style spaghetti topped with lots of cheese, hotdog slices, and flavorful ground meat. A kids' favorite!",
+      "ingredients": [
+        "Spaghetti Pasta",
+        "Sweet Style Tomato Sauce",
+        "Ground Pork",
+        "Hotdog Slices",
+        "Grated Cheddar Cheese",
+        "Dried Herbs"
+      ],
+      "nutrition": {
+        "calories": "350 kcal",
+        "protein": "14g",
+        "carbs": "48g",
+        "fat": "12g"
+      },
+      "stock": "Available"
+    },
+    {
+      "id": 104,
+      "name": "Peach Mango Pie",
+      "price": 45,
+      "category": "Desserts",
+      "image": "https://jollibee.com.hk/home/wp-content/uploads/2023/05/peach-mango-pie-2.png",
+      "description": "Sweet peach and mango filling in a crispy, golden-brown pie crust. A customer favorite dessert!",
+      "ingredients": [
+        "Peach Filling",
+        "Mango Filling",
+        "Flour Pastry Dough",
+        "Cane Sugar",
+        "Vegetable Oil for Frying"
+      ],
+      "nutrition": {
+        "calories": "210 kcal",
+        "protein": "3g",
+        "carbs": "30g",
+        "fat": "9g"
+      },
+      "stock": "Available"
+    },
+    {
+      "id": 105,
+      "name": "Coke Float",
+      "price": 59,
+      "category": "Drinks",
+      "image": "https://www.vozzog.com/images/resto/l_de61d_cokefloat.jpg",
+      "description": "Refreshing Coca-Cola topped with creamy vanilla soft serve ice cream. The perfect thirst quencher!",
+      "ingredients": [
+        "Chilled Coca-Cola",
+        "Vanilla Soft Serve Ice Cream",
+        "Ice Cubes"
+      ],
+      "nutrition": {
+        "calories": "180 kcal",
+        "protein": "2g",
+        "carbs": "42g",
+        "fat": "3g"
+      },
+      "stock": "Available"
+    },
+    {
+      "id": 106,
+      "name": "Chickenjoy Bucket (6-pc)",
+      "price": 499,
+      "category": "Chickenjoy",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiMvEeXlRlw4OxySl3kpLjf861r9mdRUqDOw&s",
+      "description": "6 pieces of our signature crispylicious, juicylicious Chickenjoy. Perfect for family sharing!",
+      "ingredients": [
+        "6 pieces Fresh Chicken (mix of parts)",
+        "Secret Jollibee Seasoning Blend",
+        "Signature Crispy Coating",
+        "Pure Vegetable Oil"
+      ],
+      "nutrition": {
+        "calories": "1920 kcal",
+        "protein": "144g",
+        "carbs": "120g",
+        "fat": "96g"
+      },
+      "stock": "Available"
+    },
+    {
+      "id": 107,
+      "name": "Burger Steak",
+      "price": 85,
+      "category": "Rice Meals",
+      "image": "https://ilovetoeatph.files.wordpress.com/2019/06/2-1.jpg?w=1080&h=1080&crop=1",
+      "description": "Savory burger patty smothered in mushroom gravy, served with steamed rice. A hearty meal!",
+      "ingredients": [
+        "Beef Patty",
+        "Mushroom Gravy",
+        "Steamed Rice",
+        "Caramelized Onions",
+        "Seasonings"
+      ],
+      "nutrition": {
+        "calories": "450 kcal",
+        "protein": "22g",
+        "carbs": "45g",
+        "fat": "20g"
+      },
+      "stock": "Available"
+    },
+    {
+      "id": 108,
+      "name": "Palabok Fiesta",
+      "price": 95,
+      "category": "Pasta",
+      "image": "https://www.jollibeefoods.com/_next/image?url=https%3A%2F%2Folo-images-live.imgix.net%2F78%2F782d4a628cb34e2ba91be28cd13c3fdb.jpg%3Fauto%3Dformat%252Ccompress%26q%3D60%26cs%3Dtinysrgb%26w%3D1200%26h%3D800%26fit%3Dfill%26fm%3Dpng32%26bg%3Dtransparent%26s%3De5649bb5b70935f65b721d272edd7d72&w=1920&q=75",
+      "description": "Filipino-style noodles with shrimp sauce, crushed chicharon, egg, and smoked fish flakes. A festive dish!",
+      "ingredients": [
+        "Rice Noodles",
+        "Shrimp Sauce",
+        "Crushed Chicharon (Pork Rinds)",
+        "Hard-boiled Egg",
+        "Tinapa Flakes (Smoked Fish)",
+        "Spring Onions",
+        "Sotanghon Noodles"
+      ],
+      "nutrition": {
+        "calories": "380 kcal",
+        "protein": "18g",
+        "carbs": "55g",
+        "fat": "10g"
+      },
+      "stock": "Available"
+    },
+    {
+      "id": 109,
+      "name": "Chicken Sandwich",
+      "price": 120,
+      "category": "Burgers",
+      "image": "https://jollibee.com.hk/home/wp-content/uploads/2024/01/P11.WebsiteProductImage_ALC.png",
+      "description": "Crispy chicken fillet sandwiched between soft buns with special sauce and fresh lettuce.",
+      "ingredients": [
+        "Crispy Chicken Fillet",
+        "Soft Brioche Bun",
+        "Special Sauce",
+        "Fresh Lettuce",
+        "Mayonnaise"
+      ],
+      "nutrition": {
+        "calories": "520 kcal",
+        "protein": "25g",
+        "carbs": "48g",
+        "fat": "26g"
+      },
+      "stock": "Available"
+    },
+    {
+      "id": 110,
+      "name": "French Fries",
+      "price": 45,
+      "category": "Desserts",
+      "image": "https://cdn.coconuts.co/coconuts/wp-content/uploads/2019/02/jollibee-french-fries-021419-1.jpg",
+      "description": "Golden crispy french fries sprinkled with just the right amount of salt.",
+      "ingredients": [
+        "Premium Potatoes",
+        "Vegetable Oil",
+        "Sea Salt"
+      ],
+      "nutrition": {
+        "calories": "320 kcal",
+        "protein": "4g",
+        "carbs": "41g",
+        "fat": "16g"
+      },
+      "stock": "Available"
+    },
+    {
+      "id": 111,
+      "name": "Iced Tea",
+      "price": 39,
+      "category": "Drinks",
+      "image": "https://jollibee-prod-media.s3.us-west-2.amazonaws.com/JB_Signature_Sips_Lychee_Iced_Tea_8103c5bdcb.webp",
+      "description": "Refreshing lemon-flavored iced tea. The perfect companion to any meal.",
+      "ingredients": [
+        "Black Tea",
+        "Calamansi/Lemon Extract",
+        "Sugar",
+        "Ice Cubes"
+      ],
+      "nutrition": {
+        "calories": "90 kcal",
+        "protein": "0g",
+        "carbs": "23g",
+        "fat": "0g"
+      },
+      "stock": "Available"
+    },
+    {
+      "id": 112,
+      "name": "2-pc Chickenjoy with Rice",
+      "price": 179,
+      "category": "Chickenjoy",
+      "image": "https://www.jollibeefoods.com/_next/image?url=https%3A%2F%2Folo-images-live.imgix.net%2Fb8%2Fb824607b2a234292ab505c0cd17734bc.jpg%3Fauto%3Dformat%252Ccompress%26q%3D60%26cs%3Dtinysrgb%26w%3D1200%26h%3D800%26fit%3Dfill%26fm%3Dpng32%26bg%3Dtransparent%26s%3D7f1a9c68396f565502b80e0f28d5603d&w=1920&q=75",
+      "description": "Two pieces of our signature crispy and juicy Chickenjoy served with steamed rice. Double the joy!",
+      "ingredients": [
+        "2 pieces Fresh Chicken",
+        "Secret Jollibee Seasoning",
+        "Crispy Flour Coating",
+        "Pure Vegetable Oil",
+        "Steamed Jasmine Rice"
+      ],
+      "nutrition": {
+        "calories": "840 kcal",
+        "protein": "56g",
+        "carbs": "70g",
+        "fat": "36g"
+      },
+      "stock": "Available"
+    },
+    {
+      "id": 113,
+      "name": "Jolly Hotdog",
+      "price": 70,
+      "category": "Burgers",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfmipBFZmv02KtKbWSUnvnjjZnqjTfYVhfBw&s",
+      "description": "Juicy hotdog on a soft bun topped with special dressing, cheese, and relish.",
+      "ingredients": [
+        "Premium Beef Hotdog",
+        "Soft Bun",
+        "Special Dressing",
+        "Grated Cheese",
+        "Pickle Relish"
+      ],
+      "nutrition": {
+        "calories": "310 kcal",
+        "protein": "12g",
+        "carbs": "35g",
+        "fat": "14g"
+      },
+      "stock": "Available"
+    },
+    {
+      "id": 114,
+      "name": "Halo-Halo",
+      "price": 89,
+      "category": "Desserts",
+      "image": "https://i.pinimg.com/736x/6e/0b/ff/6e0bff021cb391e00a2be98e2d5ecb4c.jpg",
+      "description": "Filipino shaved ice dessert with mixed fruits, leche flan, ube ice cream, and evaporated milk.",
+      "ingredients": [
+        "Shaved Ice",
+        "Mixed Fruits (Banana, Jackfruit)",
+        "Sweet Beans",
+        "Leche Flan",
+        "Ube Ice Cream",
+        "Evaporated Milk",
+        "Crispy Rice"
+      ],
+      "nutrition": {
+        "calories": "380 kcal",
+        "protein": "6g",
+        "carbs": "65g",
+        "fat": "12g"
+      },
+      "stock": "Available"
+    }
+  ]
+}

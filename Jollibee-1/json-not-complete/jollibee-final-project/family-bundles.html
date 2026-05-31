@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Bundles | Jollibee Philippines</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Additional premium styles for bundles page */
+        .bundles-hero {
+            background: linear-gradient(135deg, #E31837 0%, #8B1E2E 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bundles-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=1600') center/cover;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        .bundles-hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .bundles-hero p {
+            font-size: 20px;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        
+        .bundles-hero .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 48px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+        
+        .bundles-hero .stat {
+            text-align: center;
+        }
+        
+        .bundles-hero .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary-yellow);
+        }
+        
+        .bundles-hero .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .filter-section {
+            background: white;
+            padding: 30px 0;
+            position: sticky;
+            top: 80px;
+            z-index: 99;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        
+        .filter-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px 14px 48px;
+            border: 2px solid #f0f0f0;
+            border-radius: 50px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f8f8;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            background: white;
+        }
+        
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-text);
+        }
+        
+        .filter-tabs {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-tab {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: none;
+            background: #f8f8f8;
+            color: var(--dark-text);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-tab:hover {
+            background: var(--primary-yellow);
+            transform: translateY(-2px);
+        }
+        
+        .filter-tab.active {
+            background: var(--primary-red);
+            color: white;
+            box-shadow: 0 4px 15px rgba(227, 25, 55, 0.3);
+        }
+        
+        .bundles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 32px;
+            padding: 60px 0;
+        }
+        
+        .bundle-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .bundle-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .bundle-image {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+        }
+        
+        .bundle-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .bundle-card:hover .bundle-image img {
+            transform: scale(1.08);
+        }
+        
+        .bundle-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--primary-yellow);
+            color: var(--primary-red);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 800;
+            z-index: 1;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .bundle-savings {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            color: var(--primary-yellow);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 800;
+            z-index: 1;
+        }
+        
+        .bundle-info {
+            padding: 28px;
+        }
+        
+        .bundle-info h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+        
+        .bundle-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .bundle-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .bundle-item-tag {
+            background: #f8f8f8;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .price-section {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 16px;
+        }
+        
+        .bundle-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary-red);
+        }
+        
+        .bundle-actions {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .btn-add-bundle {
+            flex: 2;
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-add-bundle:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(227, 25, 55, 0.4);
+        }
+        
+        .btn-view-bundle {
+            flex: 1;
+            background: transparent;
+            border: 2px solid #e0e0e0;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-view-bundle:hover {
+            border-color: var(--primary-red);
+            color: var(--primary-red);
+            transform: translateX(3px);
+        }
+        
+        .features-showcase {
+            background: linear-gradient(135deg, #fff5f5 0%, #fff0f0 100%);
+            padding: 80px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .feature-item {
+            text-align: center;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(227, 25, 55, 0.1);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-red), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+        
+        .feature-icon i {
+            font-size: 36px;
+            color: white;
+        }
+        
+        .feature-item h4 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+        
+        .feature-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .bundles-hero h1 {
+                font-size: 36px;
+            }
+            
+            .bundles-hero .hero-stats {
+                gap: 24px;
+                flex-wrap: wrap;
+            }
+            
+            .filter-wrapper {
+                flex-direction: column;
+            }
+            
+            .bundles-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .bundle-info h3 {
+                font-size: 20px;
+            }
+            
+            .bundle-price {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span><i class="fas fa-store"></i> Now Open for Dine-in, Takeout & Delivery</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#"><i class="fas fa-user"></i> Sign In</a>
+            <a href="promos.html"><i class="fas fa-gift"></i> Promos</a>
+            <a href="#"><i class="fas fa-store"></i> Find a Store</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Navigation -->
+<header>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="https://ih1.redbubble.net/image.3259487745.3130/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.jpg" alt="Jollibee Logo">
+                <span class="logo-text">Jollibee<span class="tm">™</span></span>
+            </div>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="family-bundles.html" class="active">Family Bundles</a></li>
+                <li><a href="promos.html">Promos</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="#" class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </a>
+                <a href="menu.html" class="btn-order">Order Now</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="bundles-hero">
+    <div class="container">
+        <h1>🎁 Family Bundles</h1>
+        <p>Share the joy with our value-packed family meals</p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-number">20%</div>
+                <div class="stat-label">Average Savings</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">1M+</div>
+                <div class="stat-label">Happy Families</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">30min</div>
+                <div class="stat-label">Quick Service</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filter Section -->
+<section class="filter-section">
+    <div class="container">
+        <div class="filter-wrapper">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchBundles" placeholder="Search bundles...">
+            </div>
+                <div class="filter-tabs" id="bundleFilters">
+                <button class="filter-tab active" data-filter="all">✨ All Bundles</button>
+                <button class="filter-tab" data-filter="bestseller">⭐ Bestsellers</button>
+                <button class="filter-tab" data-filter="savings">💰 Big Savings</button>
+                <button class="filter-tab" data-filter="family">👨‍👩‍👧‍👦 Family Size</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bundles Grid -->
+<section class="bundles-section">
+    <div class="container">
+        <div id="bundles-container" class="bundles-grid">
+            <!-- Bundles will be loaded dynamically -->
+        </div>
+    </div>
+</section>
+
+<div class="search-box">
+    <i class="fas fa-search"></i>
+    <input type="text" id="searchBundles" placeholder="Search for bundles...">
+</div>
+
+<!-- Features Showcase -->
+<section class="features-showcase">
+    <div class="container">
+        <h2 class="section-title" style="text-align: center;">Why Choose Our <span class="highlight">Family Bundles?</span></h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-piggy-bank"></i>
+                </div>
+                <h4>Save More</h4>
+                <p>Get up to 20% savings compared to ordering separately</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4>Perfect for Sharing</h4>
+                <p>Generous portions designed for the whole family</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h4>Quick Service</h4>
+                <p>Priority preparation for bundle orders</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h4>Family Favorites</h4>
+                <p>Curated combinations everyone loves</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <img src="https://ih1.redbubble.net/image.3259487745.3130/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.jpg" alt="Jollibee">
+                    <h3>Jollibee</h3>
+                </div>
+                <p>Bringing joy to every meal since 1978. Serving the best fried chicken, spaghetti, and burgers in the Philippines and around the world.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="family-bundles.html">Family Bundles</a></li>
+                    <li><a href="promos.html">Promos</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Customer Care</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-phone"></i> 8-7000</li>
+                    <li><i class="fas fa-envelope"></i> hello@jollibee.com</li>
+                    <li><i class="fas fa-clock"></i> Daily: 7:00 AM - 10:00 PM</li>
+                </ul>
+                <div class="payment-methods">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" alt="Visa">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard">
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Jollibee Foods Corporation. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Cart Modal -->
+<div id="cart-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div id="cart-items"></div>
+        </div>
+        <div class="modal-footer">
+            <div class="cart-summary">
+                <div class="subtotal">
+                    <span>Subtotal:</span>
+                    <span id="cart-total">₱0</span>
+                </div>
+                <div class="delivery-fee">
+                    <span>Delivery Fee:</span>
+                    <span>₱49</span>
+                </div>
+                <div class="total">
+                    <span>Total:</span>
+                    <span id="cart-grand-total">₱0</span>
+                </div>
+            </div>
+            <button id="checkout-btn" class="btn-primary btn-block">Proceed to Checkout</button>
+            <button class="btn-secondary btn-block" id="continue-shopping">Continue Shopping</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/utils.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/bundles.js"></script>
+</body>
+</html>

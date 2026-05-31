@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Jollibee</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span><i class="fas fa-store"></i> Now Open for Dine-in, Takeout & Delivery</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#"><i class="fas fa-user"></i> Sign In</a>
+            <a href="#"><i class="fas fa-gift"></i> Promos</a>
+            <a href="#"><i class="fas fa-store"></i> Find a Store</a>
+        </div>
+    </div>
+</div>
+
+<!-- Main Navigation -->
+<header>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="https://ih1.redbubble.net/image.3259487745.3130/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.jpg" alt="Jollibee Logo">
+                <span class="logo-text">Jollibee<span class="tm">™</span></span>
+            </div>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="#">Family Bundles</a></li>
+                <li><a href="#">Promos</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="#" class="cart-icon" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </a>
+                <a href="#" class="btn-order">Order Now</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- Product Details -->
+<section class="product-details-section">
+    <div class="container">
+        <div id="details-container"></div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <img src="https://ih1.redbubble.net/image.3259487745.3130/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.jpg" alt="Jollibee">
+                    <h3>Jollibee</h3>
+                </div>
+                <p>Bringing joy to every meal since 1978.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="#">Family Bundles</a></li>
+                    <li><a href="#">Promos</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Customer Care</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-phone"></i> 8-7000</li>
+                    <li><i class="fas fa-envelope"></i> hello@jollibee.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Jollibee Foods Corporation. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Cart Modal -->
+<div id="cart-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-shopping-cart"></i> Your Cart</h2>
+            <span class="close">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div id="cart-items"></div>
+        </div>
+        <div class="modal-footer">
+            <div class="cart-summary">
+                <div class="total">
+                    <span>Total:</span>
+                    <span id="cart-total">₱0</span>
+                </div>
+            </div>
+            <button id="checkout-btn" class="btn-primary btn-block">Proceed to Checkout</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/utils.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/details.js"></script>
+</body>
+</html>
